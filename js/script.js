@@ -4,6 +4,7 @@ const chatbotClose = document.getElementById("chatbotClose");
 const chatbotForm = document.getElementById("chatbotForm");
 const chatbotInput = document.getElementById("chatbotInput");
 const chatbotBody = document.getElementById("chatbotBody");
+const quickQuestionButtons = document.querySelectorAll(".quick-question");
 const formStatus = document.getElementById("formStatus");
 const menuToggle = document.getElementById("menuToggle");
 const primaryNavMenu = document.getElementById("primaryNavMenu");
@@ -43,6 +44,20 @@ function appendMessage(text, fromUser = false) {
   message.textContent = text;
   chatbotBody.appendChild(message);
   chatbotBody.scrollTop = chatbotBody.scrollHeight;
+}
+
+function handleUserMessage(message) {
+  const trimmed = message.trim();
+  if (!trimmed) {
+    return;
+  }
+
+  appendMessage(trimmed, true);
+
+  const reply = getBotReply(trimmed);
+  window.setTimeout(() => {
+    appendMessage(reply);
+  }, 280);
 }
 
 function getBotReply(message) {
@@ -108,16 +123,14 @@ chatbotClose.addEventListener("click", () => {
 chatbotForm.addEventListener("submit", (event) => {
   event.preventDefault();
 
-  const message = chatbotInput.value.trim();
-  if (!message) {
-    return;
-  }
-
-  appendMessage(message, true);
+  const message = chatbotInput.value;
   chatbotInput.value = "";
+  handleUserMessage(message);
+});
 
-  const reply = getBotReply(message);
-  window.setTimeout(() => {
-    appendMessage(reply);
-  }, 280);
+quickQuestionButtons.forEach((button) => {
+  button.addEventListener("click", () => {
+    const question = button.getAttribute("data-question") || "";
+    handleUserMessage(question);
+  });
 });

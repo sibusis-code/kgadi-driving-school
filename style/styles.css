@@ -580,9 +580,9 @@ figcaption {
 
 .chatbot {
   position: fixed;
-  left: 18px;
-  bottom: 22px;
-  z-index: 29;
+  right: 18px;
+  bottom: 88px;
+  z-index: 31;
 }
 
 .chatbot-toggle {
@@ -631,6 +631,29 @@ figcaption {
   max-height: 270px;
   overflow-y: auto;
   background: #f8f9fc;
+}
+
+.quick-questions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  margin-bottom: 0.65rem;
+}
+
+.quick-question {
+  border: 1px solid #d8deeb;
+  background: #fff;
+  border-radius: 999px;
+  padding: 0.35rem 0.65rem;
+  font: inherit;
+  font-size: 0.82rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.quick-question:hover {
+  background: #fff0f0;
+  border-color: #f0b8b8;
 }
 
 .bot-message,
@@ -825,7 +848,7 @@ figcaption {
   }
 
   .chatbot {
-    left: 12px;
-    bottom: 12px;
+    right: 12px;
+    bottom: 74px;
   }
 }
